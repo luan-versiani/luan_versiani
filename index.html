@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luan Versiani — Retention Marketing</title>
+  <meta name="description" content="Retention Marketing Analyst managing email and multichannel CRM campaigns for financial products across international markets.">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --teal: #1D9E75;
+      --teal-dark: #0F6E56;
+      --teal-light: rgba(29,158,117,0.1);
+      --bg: #0e1117;
+      --bg-card: #141920;
+      --bg-secondary: #1a2030;
+      --text-primary: #e8e6e0;
+      --text-secondary: #9a9890;
+      --text-muted: #5a5856;
+      --border: rgba(255,255,255,0.07);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.7;
+      font-size: 15px;
+    }
+
+    /* NAV */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(14,17,23,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 0.5px solid var(--border);
+      padding: 0 2rem;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: 0.02em;
+    }
+    .nav-links { display: flex; gap: 24px; }
+    .nav-links a {
+      font-size: 13px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--teal); }
+
+    /* LAYOUT */
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    section { padding: 72px 0; }
+    section + section { border-top: 0.5px solid var(--border); }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 32px;
+    }
+
+    /* HERO */
+    #hero { padding: 96px 0 72px; }
+    .hero-name {
+      font-size: clamp(36px, 6vw, 52px);
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -1px;
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+    .hero-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--teal);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .hero-line {
+      width: 36px;
+      height: 3px;
+      background: var(--teal);
+      border-radius: 2px;
+      margin-bottom: 28px;
+    }
+    .hero-bio {
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.9;
+      margin-bottom: 24px;
+      max-width: 600px;
+    }
+    .hero-bio strong { color: var(--text-primary); font-weight: 500; }
+    .hero-philosophy {
+      border-left: 3px solid var(--teal);
+      padding: 12px 20px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      font-style: italic;
+      margin-bottom: 32px;
+      max-width: 580px;
+      line-height: 1.8;
+    }
+    .contact-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .contact-link {
+      font-size: 12px;
+      color: var(--teal);
+      text-decoration: none;
+      border: 0.5px solid var(--teal);
+      padding: 6px 16px;
+      border-radius: 20px;
+      transition: background 0.2s;
+      letter-spacing: 0.02em;
+    }
+    .contact-link:hover { background: var(--teal-light); }
+
+    /* METRICS STRIP */
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 40px;
+    }
+    .metric-box {
+      background: var(--bg-card);
+      border: 0.5px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+    }
+    .metric-val {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--teal);
+      line-height: 1.2;
+      letter-spacing: -0.5px;
+    }
+    .metric-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 5px;
+      line-height: 1.5;
+    }
+
+    /* CASE CARDS */
+    .case-card {
+      background: var(--bg-card);
+      border: 0.5px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+    .case-header {
+      padding: 24px 28px 20px;
+      border-bottom: 0.5px solid var(--border);
+    }
+    .case-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .case-tag {
+      font-size: 11px;
+      font-weight: 500;
+      padding: 3px 10px;
+      border-radius: 20px;
+      background: var(--bg-secondary);
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+    .case-tag.green { background: var(--teal-light); color: var(--teal); }
+    .case-title {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+    .case-subtitle {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+    .case-body { padding: 24px 28px; }
+    .case-section-title {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 10px;
+    }
+    .case-text {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.9;
+      margin-bottom: 24px;
+    }
+    .case-text strong { color: var(--text-primary); font-weight: 500; }
+    .case-text:last-child { margin-bottom: 0; }
+
+    /* PROCESS */
+    .process-step {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--teal-light);
+      border: 0.5px solid var(--teal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--teal);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .step-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+    .step-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+
+    /* SKILLS */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 8px;
+    }
+    .skill-item {
+      background: var(--bg-card);
+      border: 0.5px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+    }
+    .skill-cat {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--teal);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      display: block;
+      margin-bottom: 2px;
+    }
+    .skill-name {
+      font-size: 13px;
+      color: var(--text-primary);
+    }
+
+    /* SIDE PROJECT */
+    .side-project {
+      background: var(--bg-card);
+      border: 0.5px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 20px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .sp-icon {
+      font-size: 24px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .sp-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+    .sp-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+    .sp-desc a { color: var(--teal); text-decoration: none; }
+
+    /* FOOTER */
+    footer {
+      border-top: 0.5px solid var(--border);
+      padding: 40px 0;
+      text-align: center;
+    }
+    footer p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 600px) {
+      nav { padding: 0 1rem; }
+      .nav-links { display: none; }
+      .container { padding: 0 1.25rem; }
+      #hero { padding: 56px 0 48px; }
+      section { padding: 48px 0; }
+      .metrics-strip { grid-template-columns: repeat(2, 1fr); }
+      .case-header, .case-body { padding: 18px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-name">Luan Versiani</span>
+  <div class="nav-links">
+    <a href="#cases">Cases</a>
+    <a href="#process">Process</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<div class="container">
+
+  <!-- HERO -->
+  <section id="hero">
+    <h1 class="hero-name">Luan Versiani</h1>
+    <p class="hero-title">Retention Marketing · Email & CRM · International Markets</p>
+    <div class="hero-line"></div>
+    <p class="hero-bio">
+      I manage email and multichannel retention campaigns for financial products across international markets. My work sits at the intersection of <strong>data analysis</strong>, <strong>behavioral copywriting</strong>, and <strong>technical email production</strong> — from HTML/CSS build to deliverability strategy, A/B testing, audience segmentation, and performance monitoring.
+      <br><br>
+      Currently at <strong>Utua (Be Growth Brasil)</strong>, I run operations in Argentina and South Africa — two markets with distinct financial behaviors, regulatory contexts, and consumer trust patterns. Each one taught me something the other couldn't.
+    </p>
+    <div class="hero-philosophy">
+      "There's no magic formula. Understanding what works requires testing, taking risks, and adapting fast. Do it well, do it with purpose — and let the data tell you when to change course."
+    </div>
+    <div class="contact-row">
+      <a class="contact-link" href="mailto:luanversiani@gmail.com">luanversiani@gmail.com</a>
+      <a class="contact-link" href="https://linkedin.com/in/luanversiani" target="_blank">LinkedIn</a>
+      <a class="contact-link" href="https://www.instagram.com/potclothing.co/" target="_blank">Pot Clothing Co.</a>
+    </div>
+  </section>
+
+  <!-- CASES -->
+  <section id="cases">
+    <p class="section-label">Case studies</p>
+
+    <!-- CASE 1 -->
+    <div class="case-card">
+      <div class="case-header">
+        <div class="case-tags">
+          <span class="case-tag green">South Africa</span>
+          <span class="case-tag">Deliverability & Retention</span>
+          <span class="case-tag">Financial Products</span>
+        </div>
+        <h2 class="case-title">From spam folder to 3 consecutive revenue records</h2>
+        <p class="case-subtitle">How fixing deliverability from the ground up unlocked consistent performance growth in a market with low credit trust.</p>
+      </div>
+      <div class="case-body">
+        <div class="metrics-strip">
+          <div class="metric-box">
+            <div class="metric-val">+63%</div>
+            <div class="metric-label">Click rate growth<br>2.35% → 3.82%</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-val">3×</div>
+            <div class="metric-label">Consecutive monthly<br>revenue records</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-val">730K</div>
+            <div class="metric-label">Users/day reached<br>from 380K</div>
+          </div>
+        </div>
+
+        <p class="case-section-title">The problem</p>
+        <p class="case-text">When I joined the South Africa operation, emails weren't reaching inboxes. Deliverability had collapsed — messages were going to spam, open rates were near zero, and the few opens we got generated almost no clicks. The operation had a <strong>trust problem</strong> before it had a performance problem.</p>
+
+        <p class="case-section-title">The approach</p>
+        <p class="case-text">The first move was counterintuitive: <strong>make the emails less promotional</strong>. I shifted to a more transactional tone — clear, direct, no noise — while rebuilding deliverability through systematic inbox testing across providers. I developed a personal testing protocol that became my specialty in the operation: validating every send against spam filters, checking rendering across email clients, and auditing sender reputation before each campaign.
+        <br><br>
+        Once emails were landing consistently in inboxes, I focused on <strong>market-specific copy</strong>: South African consumers are highly skeptical of credit card offers, so I adapted messaging to prioritize trust signals and product transparency. Shorter copy, direct value propositions, and bank-specific references that resonated with local audiences.</p>
+
+        <p class="case-section-title">The result</p>
+        <p class="case-text">Click rate grew from <strong>2.35% to 3.82%</strong> — a 63% improvement — and the operation hit <strong>three consecutive monthly revenue records</strong> in the first quarter. The biggest lesson: the most persuasive email in the world is worthless if it never reaches the inbox.</p>
+      </div>
+    </div>
+
+    <!-- CASE 2 -->
+    <div class="case-card">
+      <div class="case-header">
+        <div class="case-tags">
+          <span class="case-tag green">Argentina</span>
+          <span class="case-tag">HTML Email · Scale</span>
+          <span class="case-tag">ROAS Optimization</span>
+        </div>
+        <h2 class="case-title">Breaking the all-time ROAS record — three months in a row</h2>
+        <p class="case-subtitle">How rebuilding the creative and technical foundation of a high-volume operation led to the best performance months in its history.</p>
+      </div>
+      <div class="case-body">
+        <div class="metrics-strip">
+          <div class="metric-box">
+            <div class="metric-val">+77%</div>
+            <div class="metric-label">ROAS vs. previous<br>all-time record</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-val">+32%</div>
+            <div class="metric-label">Click rate growth<br>3.38% → 4.45%</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-val">76</div>
+            <div class="metric-label">Emails/week to<br>1.3M+ users</div>
+          </div>
+        </div>
+
+        <p class="case-section-title">The problem</p>
+        <p class="case-text">I inherited the Argentina operation right after its best month ever — a tough starting point. The copy was saturated, templates were generic drag-and-drop builds, and I had no familiarity with the country's culture or consumer behavior. The scale was enormous: <strong>76 emails per week to over 1.3 million users</strong>. There was no room for guesswork.</p>
+
+        <p class="case-section-title">The approach</p>
+        <p class="case-text">I started by studying historical performance — what had worked in Argentina and neighboring markets — before touching anything. The pattern was clear: <strong>visually structured, high-personalization emails consistently outperformed plain templates</strong>.
+        <br><br>
+        I rebuilt the creative foundation around <strong>custom HTML/CSS templates</strong>. Unlike drag-and-drop builders, hand-coded HTML gave me full control over layout, interactivity, dynamic content blocks, and rendering across providers. I also ran systematic A/B tests on subject lines, CTAs, and content structure. As Black Friday approached, the operation was fully aligned — and we scaled deliberately to capitalize on the moment.</p>
+
+        <p class="case-section-title">The result</p>
+        <p class="case-text">October broke the all-time ROAS record by <strong>+72%</strong>. November broke it again at <strong>+77%</strong>. Click rate peaked at <strong>4.45%</strong>, up from 3.38% when I started. Three months in a row, the operation performed better than it ever had.</p>
+      </div>
+    </div>
+
+    <!-- CASE 3 -->
+    <div class="case-card">
+      <div class="case-header">
+        <div class="case-tags">
+          <span class="case-tag green">Technical</span>
+          <span class="case-tag">HTML/CSS Email</span>
+          <span class="case-tag">Deliverability</span>
+        </div>
+        <h2 class="case-title">Why I code emails by hand — and what it changes</h2>
+        <p class="case-subtitle">A look at the technical approach behind templates that drove performance in two international markets.</p>
+      </div>
+      <div class="case-body">
+        <p class="case-section-title">The reasoning</p>
+        <p class="case-text">Most email marketers use drag-and-drop builders. They're fast, but they generate bloated code, limit layout control, and often fail across email clients. When working at scale — 76+ emails per week to millions of users across different countries and providers — <strong>full control over what gets sent matters</strong>.
+        <br><br>
+        Coding HTML emails from scratch enables <strong>interactive elements</strong> (radio buttons, hover states, conditional content blocks), <strong>dynamic personalization</strong>, and precise layout control that drag-and-drop can't replicate. It also means auditing and optimizing every line of code for deliverability.</p>
+
+        <p class="case-section-title">How I build</p>
+        <p class="case-text">Every template starts with a deliverability-first mindset: <strong>mobile-first layout</strong>, inline CSS, table-based structure for Outlook compatibility, and dark mode considerations for major providers. I test across Gmail, Outlook, Apple Mail, and mobile clients before any send — and validate against spam filters as part of every pre-send checklist.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <p class="section-label">How I work</p>
+
+    <div class="process-step">
+      <div class="step-num">1</div>
+      <div>
+        <p class="step-title">Hypothesis-driven A/B testing</p>
+        <p class="step-desc">Every test starts with a specific hypothesis — not "let's try a different subject line" but "I believe an urgency-based subject line will outperform a benefit-based one for this segment because of X behavioral pattern." I isolate one variable at a time, define success criteria before launching, and document learnings regardless of outcome. One of the most surprising results: a plain-text CTA outperformed a designed button by 18% in a high-trust segment — because it felt more personal and less promotional.</p>
+      </div>
+    </div>
+
+    <div class="process-step">
+      <div class="step-num">2</div>
+      <div>
+        <p class="step-title">Behavioral segmentation</p>
+        <p class="step-desc">I segment based on recency of action: clicked in the last 14 days, opened in the last 30, inactive beyond a threshold. Each segment gets a different message, cadence, and tone. Active users get conversion-focused copy; dormant users get re-engagement sequences with lower frequency. The goal is to match message intensity to user intent.</p>
+      </div>
+    </div>
+
+    <div class="process-step">
+      <div class="step-num">3</div>
+      <div>
+        <p class="step-title">Metrics-driven optimization loop</p>
+        <p class="step-desc">After every campaign I analyze the full funnel: strong click rate but low conversions points to a post-click problem. Low open rate points to subject line, sender reputation, or segmentation. I also benchmark against previous periods adjusted for base size growth — a flat click rate on a 50% larger base is actually a regression, not stability.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <p class="section-label">Skills & tools</p>
+    <div class="skills-grid">
+      <div class="skill-item"><span class="skill-cat">Core</span><span class="skill-name">Retention Marketing</span></div>
+      <div class="skill-item"><span class="skill-cat">Core</span><span class="skill-name">Email Automation</span></div>
+      <div class="skill-item"><span class="skill-cat">Core</span><span class="skill-name">CRM & Lifecycle</span></div>
+      <div class="skill-item"><span class="skill-cat">Core</span><span class="skill-name">A/B Testing</span></div>
+      <div class="skill-item"><span class="skill-cat">Core</span><span class="skill-name">Audience Segmentation</span></div>
+      <div class="skill-item"><span class="skill-cat">Core</span><span class="skill-name">Behavioral Copywriting</span></div>
+      <div class="skill-item"><span class="skill-cat">Technical</span><span class="skill-name">HTML/CSS Email</span></div>
+      <div class="skill-item"><span class="skill-cat">Technical</span><span class="skill-name">Deliverability</span></div>
+      <div class="skill-item"><span class="skill-cat">Technical</span><span class="skill-name">Google Analytics</span></div>
+      <div class="skill-item"><span class="skill-cat">Technical</span><span class="skill-name">Looker</span></div>
+      <div class="skill-item"><span class="skill-cat">Technical</span><span class="skill-name">Google Sheets</span></div>
+      <div class="skill-item"><span class="skill-cat">Technical</span><span class="skill-name">Apps Script</span></div>
+      <div class="skill-item"><span class="skill-cat">Learning</span><span class="skill-name">SQL</span></div>
+      <div class="skill-item"><span class="skill-cat">Certified</span><span class="skill-name">HubSpot Email Mktg</span></div>
+    </div>
+
+    <br>
+    <div class="side-project">
+      <div class="sp-icon">👕</div>
+      <div>
+        <p class="sp-title">Pot Clothing Co. — Founder & Creative Director (2020–2024)</p>
+        <p class="sp-desc">Founded and operated an independent clothing brand for 3+ years, managing product development, e-commerce, Instagram content strategy, and customer service end-to-end. Built and grew the brand organically through direct-response copywriting and audience engagement. <a href="https://www.instagram.com/potclothing.co/" target="_blank">@potclothing.co</a></p>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="container">
+    <p>Open to connecting with marketing professionals and leaders building global teams.</p>
+    <div class="contact-row" style="justify-content:center;">
+      <a class="contact-link" href="mailto:luanversiani@gmail.com">luanversiani@gmail.com</a>
+      <a class="contact-link" href="https://linkedin.com/in/luanversiani" target="_blank">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
